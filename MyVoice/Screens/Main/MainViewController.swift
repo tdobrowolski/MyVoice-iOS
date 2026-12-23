@@ -37,12 +37,15 @@ final class MainViewController: BaseViewController<MainViewModel> {
 
     private var speakButtonViewState = SpeakButtonViewState()
 
+    /// A `MainBackgroundView`, on iOS 26 and later only, where the navigation bar is transparent.
+    private var backgroundGradientView: UIView?
+
     private var dataSource: RxTableViewSectionedAnimatedDataSource<QuickPhraseSection>!
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = NSLocalizedString("MyVoice", comment: "MyVoice")
+        setupTitle()
         view.backgroundColor = .background
 
         quickAccessTableView.delegate = self
@@ -50,6 +53,10 @@ final class MainViewController: BaseViewController<MainViewModel> {
         quickAccessTableView.isScrollEnabled = false
         
         addNavigationBarButtons()
+        if #available(iOS 26.0, *) {
+            setupTransparentNavigationBar()
+            setupBackgroundGradient()
+        }
         setupSpeakButton()
         setupDisplayButton()
         setupSaveButton()
@@ -58,6 +65,17 @@ final class MainViewController: BaseViewController<MainViewModel> {
         setupHeader()
         hideKeyboardWhenTappedAround()
         listenForActiveStateChange()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        guard backgroundGradientView != nil else { return }
+
+        // The scroll view lays out its content after this view, so it goes first here:
+        // the gradient is placed against the action buttons' final position.
+        scrollView.layoutIfNeeded()
+        updateBackgroundGradientFrame()
     }
 
     override func bindViewModel(_ viewModel: MainViewModel) {
@@ -172,7 +190,74 @@ final class MainViewController: BaseViewController<MainViewModel> {
     }
     
     // MARK: Setting up
-    
+
+    private var hasVerticalBar: Bool {
+        guard #available(iOS 27.1, *) else { return false }
+
+        return traitCollection.verticalBarEdge != .unspecified
+    }
+
+    private func setupTitle() {
+        updateTitle()
+
+        if #available(iOS 27.1, *) {
+            registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) { (self: Self, _: UITraitCollection) in
+                self.updateTitle()
+            }
+        }
+    }
+
+    /// With a vertical bar (iPhone Duo) the buttons sit beside the content, so the title would be alone at the top.
+    private func updateTitle() {
+        navigationItem.title = hasVerticalBar ? nil : NSLocalizedString("MyVoice", comment: "MyVoice")
+    }
+
+    @available(iOS 26.0, *)
+    private func setupTransparentNavigationBar() {
+        let appearance = navigationController?.navigationBar.standardAppearance.copy() ?? UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+
+        navigationItem.standardAppearance = appearance
+        navigationItem.compactAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
+        navigationItem.compactScrollEdgeAppearance = appearance
+    }
+
+    @available(iOS 26.0, *)
+    private func setupBackgroundGradient() {
+        let backgroundGradientView = MainBackgroundView()
+        view.insertSubview(backgroundGradientView, belowSubview: scrollView)
+        self.backgroundGradientView = backgroundGradientView
+
+        // UIKit takes the first subview as the screen's content scroll view, and the gradient now is that subview.
+        // Without this the scroll view no longer starts below the navigation bar.
+        setContentScrollView(scrollView)
+
+        scrollView.rx.contentOffset
+            .subscribe { [weak self] _ in
+                self?.updateBackgroundGradientFrame()
+            }
+            .disposed(by: disposeBag)
+    }
+
+    /// Ends the gradient at the action buttons' vertical centre, so it follows them while the screen scrolls,
+    /// but never lets it get shorter than the navigation bar plus the fade, so the bar keeps its backdrop.
+    private func updateBackgroundGradientFrame() {
+        guard #available(iOS 26.0, *), let backgroundGradientView else { return }
+
+        let actionButtonsCenter = CGPoint(x: speakContainer.bounds.midX, y: speakContainer.bounds.midY)
+        let actionButtonsCenterY = speakContainer.convert(actionButtonsCenter, to: view).y
+        let minimumHeight = view.safeAreaInsets.top + MainBackgroundView.fadeHeight
+
+        // Full width rather than the safe area, so no edge shows beside the iPhone Duo's system column.
+        backgroundGradientView.frame = CGRect(
+            x: .zero,
+            y: .zero,
+            width: view.bounds.width,
+            height: max(actionButtonsCenterY, minimumHeight)
+        )
+    }
+
     private func setupPlaceholderLabel() {
         placeholderTextView.text = NSLocalizedString("What do you want to say?", comment: "What do you want to say?")
         placeholderTextView.textContainerInset = .init(top: 13.0, left: 14.0, bottom: 14.0, right: 13.0)
@@ -379,7 +464,10 @@ final class MainViewController: BaseViewController<MainViewModel> {
     private func didTapEdit(for phrase: String) {
         placeholderTextView.isHidden = true
         mainTextView.text = phrase
-        scrollView.setContentOffset(.zero, animated: true)
+        scrollView.setContentOffset(
+            CGPoint(x: .zero, y: -scrollView.adjustedContentInset.top),
+            animated: true
+        )
         mainTextView.becomeFirstResponder()
     }
 

@@ -31,8 +31,8 @@
             <constraints>
                 <constraint firstAttribute="bottom" secondItem="2Ad-4O-V5Z" secondAttribute="bottom" id="VVE-7g-iRY"/>
                 <constraint firstItem="2Ad-4O-V5Z" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="lnY-TX-BXB"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="2Ad-4O-V5Z" secondAttribute="trailing" id="txB-xm-RiA"/>
-                <constraint firstItem="2Ad-4O-V5Z" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="uQc-FH-07k"/>
+                <constraint firstAttribute="trailing" secondItem="2Ad-4O-V5Z" secondAttribute="trailing" id="txB-xm-RiA"/>
+                <constraint firstItem="2Ad-4O-V5Z" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="uQc-FH-07k"/>
             </constraints>
             <point key="canvasLocation" x="132" y="132"/>
         </view>
