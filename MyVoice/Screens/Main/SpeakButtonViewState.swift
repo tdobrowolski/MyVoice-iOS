@@ -17,8 +17,7 @@ class SpeakButtonViewState: ObservableObject {
 
     private var phraseSavedResetTask: Task<Void, Never>?
 
-    /// Shows the saved state for a second. Calling it again restarts that second,
-    /// so fast taps keep the state on and it goes back only once, after the last tap.
+    /// Shows the saved state for a second. Calling it again restarts that second.
     func confirmPhraseSaved() {
         isPhraseSaved = true
 

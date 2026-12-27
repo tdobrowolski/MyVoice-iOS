@@ -8,10 +8,6 @@
 import UIKit
 
 final class MainTextViewBackgroundView: UIView {
-    private lazy var liquidBackgroundView: UIVisualEffectView = {
-        UIVisualEffectView()
-    }()
-
     required init?(coder: NSCoder) {
         super.init(coder: coder)
 
@@ -40,15 +36,15 @@ final class MainTextViewBackgroundView: UIView {
     private func setupLiquidBackground() {
         backgroundColor = .clear
 
-        liquidBackgroundView.frame = bounds
-        liquidBackgroundView.autoresizingMask = [.flexibleHeight, .flexibleWidth]
-        liquidBackgroundView.cornerConfiguration = .corners(radius: .init(floatLiteral: System.cornerRadius))
-        insertSubview(liquidBackgroundView, at: 0)
-
         let glassEffect = UIGlassEffect()
         glassEffect.tintColor = .whiteCustom
         glassEffect.isInteractive = true
-        liquidBackgroundView.effect = glassEffect
+
+        let liquidBackgroundView = UIVisualEffectView(effect: glassEffect)
+        liquidBackgroundView.frame = bounds
+        liquidBackgroundView.autoresizingMask = [.flexibleHeight, .flexibleWidth]
+        liquidBackgroundView.cornerConfiguration = .corners(radius: .init(floatLiteral: System.cornerRadius))
+        addSubview(liquidBackgroundView)
     }
 
     private func setupLegacyShadow() {
