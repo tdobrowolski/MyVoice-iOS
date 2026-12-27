@@ -16,6 +16,7 @@ struct ActionButton: View {
     var body: some View {
         content
             .accessibilityAddTraits(.startsMediaSession)
+            .accessibilityRemoveTraits(.isSelected)
     }
 
     @ViewBuilder
@@ -120,6 +121,7 @@ struct ActionButton: View {
                 systemName: type.getIconName(
                     with: state.systemVolumeState,
                     isSpeaking: state.isSpeaking,
+                    isPhraseSaved: state.isPhraseSaved,
                     supportsVariable: true
                 ),
                 variableValue: state.systemVolumeState.simplifiedVariableValue
@@ -128,7 +130,8 @@ struct ActionButton: View {
             Image(
                 systemName: type.getIconName(
                     with: state.systemVolumeState,
-                    isSpeaking: state.isSpeaking
+                    isSpeaking: state.isSpeaking,
+                    isPhraseSaved: state.isPhraseSaved
                 )
             )
         }

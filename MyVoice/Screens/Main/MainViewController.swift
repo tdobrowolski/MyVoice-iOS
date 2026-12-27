@@ -140,7 +140,6 @@ final class MainViewController: BaseViewController<MainViewModel> {
             .disposed(by: disposeBag)
     }
 
-    // FIXME: Fix memory leak, cells are not deinitialised
     func getDataSourceForQuickPhrase() -> RxTableViewSectionedAnimatedDataSource<QuickPhraseSection> {
         RxTableViewSectionedAnimatedDataSource<QuickPhraseSection> (
             configureCell: { [weak self] (dataSource, tableView, indexPath, item) in
@@ -162,9 +161,9 @@ final class MainViewController: BaseViewController<MainViewModel> {
                         .disposed(by: cell.disposeBag)
 
                     cell.tapHandlerButton.rx.tap
-                        .subscribe { [weak self] _ in
+                        .subscribe { [weak self, weak cell] _ in
                             let isSpeaking = try? self?.viewModel.isSpeaking.value()
-                            guard let text = cell.phraseLabel?.text, text.isEmpty == false, isSpeaking == false else { return }
+                            guard let cell, let text = cell.phraseLabel?.text, text.isEmpty == false, isSpeaking == false else { return }
                             
                             self?.viewModel.startSpeaking(text)
                             cell.setupIcon(isSpeaking: true)
@@ -508,6 +507,7 @@ final class MainViewController: BaseViewController<MainViewModel> {
         
         viewModel.impactUserWithFeedback()
         viewModel.addQuickPhraseItem(phrase: phrase)
+        speakButtonViewState.confirmPhraseSaved()
     }
     
     @IBAction
