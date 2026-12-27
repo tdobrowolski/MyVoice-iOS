@@ -9,12 +9,14 @@ import UIKit
 
 final class ContentSizedTableView: UITableView {
     override var contentSize: CGSize {
-        didSet { invalidateIntrinsicContentSize() }
-    }
-    
-    override var intrinsicContentSize: CGSize {
-        self.layoutIfNeeded()
+        didSet {
+            guard contentSize.height != oldValue.height else { return }
 
-        return CGSize(width: UIView.noIntrinsicMetric, height: contentSize.height)
+            invalidateIntrinsicContentSize()
+        }
+    }
+
+    override var intrinsicContentSize: CGSize {
+        CGSize(width: UIView.noIntrinsicMetric, height: contentSize.height)
     }
 }

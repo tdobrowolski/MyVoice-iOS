@@ -42,6 +42,12 @@ final class MainViewController: BaseViewController<MainViewModel> {
 
     private var dataSource: RxTableViewSectionedAnimatedDataSource<QuickPhraseSection>!
 
+    /// The soft tint is readable only when the system draws the title in gray below the icon, which it does on iOS 26 and later.
+    /// Text larger than `.extraLarge` doesn't fit there in a one-line row, so the title moves beside the icon and turns white.
+    private var canUseSoftTint: Bool {
+        System.supportsLiquidGlass && traitCollection.preferredContentSizeCategory <= .extraLarge
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -512,6 +518,20 @@ final class MainViewController: BaseViewController<MainViewModel> {
     
     @IBAction
     func editButtonDidTouch(_ sender: Any) { logSuccess(with: "Edit") }
+
+    private func applySoftTint(
+        to action: UIContextualAction,
+        symbolName: String,
+        tint: UIColor?,
+        background: UIColor?
+    ) {
+        guard let tint, let background,
+              let symbol = UIImage(systemName: symbolName, withConfiguration: UIImage.SymbolConfiguration(weight: .semibold))
+        else { return }
+
+        action.image = symbol.withTintColor(tint, renderingMode: .alwaysOriginal)
+        action.backgroundColor = background
+    }
 }
 
 extension MainViewController: UITableViewDelegate {
@@ -538,6 +558,11 @@ extension MainViewController: UITableViewDelegate {
             completion(true)
         }
         edit.backgroundColor = .orangeMain
+
+        if canUseSoftTint {
+            applySoftTint(to: delete, symbolName: "trash.fill", tint: .redMain, background: .redLight)
+            applySoftTint(to: edit, symbolName: "pencil", tint: .orangeMain, background: .orangeLight)
+        }
 
         return UISwipeActionsConfiguration(actions: [delete, edit])
     }
