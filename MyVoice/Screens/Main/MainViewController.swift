@@ -73,6 +73,7 @@ final class MainViewController: BaseViewController<MainViewModel> {
         setupHeader()
         hideKeyboardWhenTappedAround()
         listenForActiveStateChange()
+        listenForTypeAndSpeakRequest()
     }
 
     override func bindViewModel(_ viewModel: MainViewModel) {
@@ -343,6 +344,25 @@ final class MainViewController: BaseViewController<MainViewModel> {
     
     @objc
     func appMovedToBackground() { viewModel.stopSpeaking() }
+
+    private func listenForTypeAndSpeakRequest() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(typeAndSpeakRequested),
+            name: .typeAndSpeakRequested,
+            object: nil
+        )
+    }
+
+    /// Any presented screen has to be dismissed first, otherwise the text view would be focused behind it.
+    @objc
+    private func typeAndSpeakRequested() {
+        if presentedViewController == nil {
+            focusMainTextView()
+        } else {
+            dismiss(animated: false) { [weak self] in self?.focusMainTextView() }
+        }
+    }
     
     // MARK: Navigation Bar items methods
     
@@ -441,6 +461,10 @@ final class MainViewController: BaseViewController<MainViewModel> {
     private func didTapEdit(for phrase: String) {
         placeholderTextView.isHidden = true
         mainTextView.text = phrase
+        focusMainTextView()
+    }
+
+    private func focusMainTextView() {
         scrollView.setContentOffset(
             CGPoint(x: .zero, y: -scrollView.adjustedContentInset.top),
             animated: true

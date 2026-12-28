@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1823206C2B25ACFC708920E3 /* TypeAndSpeakIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 696FF80C06597587AE6CD0EE /* TypeAndSpeakIntent.swift */; };
 		562CFA2A2AEFD2D700D622EA /* AVSpeechSynthesizer+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562CFA292AEFD2D700D622EA /* AVSpeechSynthesizer+Extensions.swift */; };
 		562CFA2C2AEFD30900D622EA /* PersonalVoiceAuthorizationStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562CFA2B2AEFD30900D622EA /* PersonalVoiceAuthorizationStatus.swift */; };
 		566666A42AFEF3F3009990EB /* InfoButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566666A32AFEF3F3009990EB /* InfoButtonStyle.swift */; };
@@ -91,6 +92,7 @@
 		E1F4CA6F2A326E1A00ADC747 /* SliderDataType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F4CA6E2A326E1A00ADC747 /* SliderDataType.swift */; };
 		E1FFC29425B625F300E8F1C0 /* TextToSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FFC29325B625F300E8F1C0 /* TextToSpeechService.swift */; };
 		E1FFC29825B628A800E8F1C0 /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FFC29725B628A800E8F1C0 /* MainViewModel.swift */; };
+		E2C26C899AC67C7D43F115C4 /* MyVoiceShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45EA182293941D5E21B9AE1 /* MyVoiceShortcuts.swift */; };
 		F0E872B034A3527DFBE12358 /* Pods_MyVoice.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 61378B4DF55B36302E38E8BA /* Pods_MyVoice.framework */; };
 /* End PBXBuildFile section */
 
@@ -102,6 +104,7 @@
 		566666A32AFEF3F3009990EB /* InfoButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoButtonStyle.swift; sourceTree = "<group>"; };
 		56AE0CC02AF8297200D16467 /* PersonalVoiceBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalVoiceBottomSheetView.swift; sourceTree = "<group>"; };
 		61378B4DF55B36302E38E8BA /* Pods_MyVoice.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyVoice.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		696FF80C06597587AE6CD0EE /* TypeAndSpeakIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TypeAndSpeakIntent.swift; sourceTree = "<group>"; };
 		CAAF12C5A8E644C6AC871783 /* MainBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainBackgroundView.swift; sourceTree = "<group>"; };
 		E10F52F42E72216600C376D3 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		E10F52F72E7221D100C376D3 /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
@@ -185,6 +188,7 @@
 		E1F4CA6E2A326E1A00ADC747 /* SliderDataType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderDataType.swift; sourceTree = "<group>"; };
 		E1FFC29325B625F300E8F1C0 /* TextToSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextToSpeechService.swift; sourceTree = "<group>"; };
 		E1FFC29725B628A800E8F1C0 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		F45EA182293941D5E21B9AE1 /* MyVoiceShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MyVoiceShortcuts.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -199,6 +203,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4E8AF98AABEE35D030B38278 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				696FF80C06597587AE6CD0EE /* TypeAndSpeakIntent.swift */,
+				F45EA182293941D5E21B9AE1 /* MyVoiceShortcuts.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		503E9E29B9CB59805C435708 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -250,6 +263,7 @@
 				E115575925B4C51A0093851B /* Screens */,
 				E197349725B8D4D600F3A78B /* Models */,
 				E1FFC29225B625DD00E8F1C0 /* Services */,
+				4E8AF98AABEE35D030B38278 /* Intents */,
 				E1E971192E747C2700FB2EED /* Helpers */,
 				E115576C25B4C7810093851B /* CustomViews */,
 				E115576825B4C5AC0093851B /* Extensions */,
@@ -817,6 +831,8 @@
 				E1417F962A324E5D00B0A9DA /* Fonts.swift in Sources */,
 				E1A489552E6F2D1A008CD6A1 /* AVAudioSession+Extensions.swift in Sources */,
 				E1F246FC25FE82B30077EE4F /* HelpViewModel.swift in Sources */,
+				1823206C2B25ACFC708920E3 /* TypeAndSpeakIntent.swift in Sources */,
+				E2C26C899AC67C7D43F115C4 /* MyVoiceShortcuts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
