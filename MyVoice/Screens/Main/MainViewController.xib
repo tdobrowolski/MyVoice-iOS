@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25406"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -46,7 +46,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" delaysContentTouches="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rVh-g5-XuI" customClass="CustomScrollView" customModule="MyVoice" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="44" width="414" height="852"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                     <subviews>
                         <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eQl-5I-Ypw">
                             <rect key="frame" x="0.0" y="0.0" width="414" height="587.5"/>
@@ -162,7 +162,6 @@
                                 <constraint firstItem="rFk-io-9ZK" firstAttribute="top" secondItem="bL3-7m-SfT" secondAttribute="bottom" constant="16" id="0ME-Nv-UJ9"/>
                                 <constraint firstItem="lcr-Ix-ZOR" firstAttribute="top" secondItem="bL3-7m-SfT" secondAttribute="top" id="2Ty-yA-hta"/>
                                 <constraint firstItem="tui-a2-3yS" firstAttribute="trailing" secondItem="bL3-7m-SfT" secondAttribute="trailing" id="4od-y7-slc"/>
-                                <constraint firstItem="Phl-JM-7vZ" firstAttribute="leading" secondItem="eQl-5I-Ypw" secondAttribute="leading" constant="16" id="9FT-n4-jFE"/>
                                 <constraint firstItem="tui-a2-3yS" firstAttribute="leading" secondItem="bL3-7m-SfT" secondAttribute="leading" id="Bd6-ee-6td"/>
                                 <constraint firstItem="bL3-7m-SfT" firstAttribute="bottom" secondItem="lcr-Ix-ZOR" secondAttribute="bottom" id="C2U-BA-woD"/>
                                 <constraint firstItem="tui-a2-3yS" firstAttribute="bottom" secondItem="bL3-7m-SfT" secondAttribute="bottom" id="FEd-Yu-g3w"/>
@@ -170,16 +169,9 @@
                                 <constraint firstItem="bL3-7m-SfT" firstAttribute="top" secondItem="eQl-5I-Ypw" secondAttribute="top" constant="8" id="Ibx-Au-iLT"/>
                                 <constraint firstItem="Phl-JM-7vZ" firstAttribute="top" secondItem="czT-nz-l6l" secondAttribute="bottom" constant="16" id="IdA-EP-wnL"/>
                                 <constraint firstItem="tui-a2-3yS" firstAttribute="top" secondItem="bL3-7m-SfT" secondAttribute="top" id="Lib-6t-KQP"/>
-                                <constraint firstItem="czT-nz-l6l" firstAttribute="leading" secondItem="eQl-5I-Ypw" secondAttribute="leading" constant="16" id="QMM-tE-i93"/>
                                 <constraint firstItem="lcr-Ix-ZOR" firstAttribute="leading" secondItem="bL3-7m-SfT" secondAttribute="leading" id="VZQ-JD-M31"/>
-                                <constraint firstItem="bL3-7m-SfT" firstAttribute="leading" secondItem="eQl-5I-Ypw" secondAttribute="leading" constant="16" id="Vsb-KN-DKI"/>
                                 <constraint firstItem="bL3-7m-SfT" firstAttribute="trailing" secondItem="lcr-Ix-ZOR" secondAttribute="trailing" id="YWU-ST-XxX"/>
-                                <constraint firstAttribute="trailing" secondItem="rFk-io-9ZK" secondAttribute="trailing" constant="16" id="YuX-Au-wuL"/>
-                                <constraint firstAttribute="trailing" secondItem="czT-nz-l6l" secondAttribute="trailing" constant="16" id="aH4-dq-CPB"/>
                                 <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="9QN-YU-QVx" secondAttribute="bottom" constant="30" id="cck-sW-uKv"/>
-                                <constraint firstAttribute="trailing" secondItem="Phl-JM-7vZ" secondAttribute="trailing" constant="16" id="gID-z4-iMj"/>
-                                <constraint firstAttribute="trailing" secondItem="bL3-7m-SfT" secondAttribute="trailing" constant="16" id="gbr-Gt-5af"/>
-                                <constraint firstItem="rFk-io-9ZK" firstAttribute="leading" secondItem="eQl-5I-Ypw" secondAttribute="leading" constant="16" id="mas-ub-ZQF"/>
                                 <constraint firstItem="czT-nz-l6l" firstAttribute="top" secondItem="rFk-io-9ZK" secondAttribute="bottom" constant="16" id="msr-0R-SCJ"/>
                                 <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Phl-JM-7vZ" secondAttribute="bottom" constant="16" id="tCc-24-eoM"/>
                                 <constraint firstItem="9QN-YU-QVx" firstAttribute="trailing" secondItem="Phl-JM-7vZ" secondAttribute="trailing" id="vaz-of-Ktn"/>
@@ -200,8 +192,16 @@
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstAttribute="trailing" secondItem="rVh-g5-XuI" secondAttribute="trailing" id="7zH-ww-Esn"/>
+                <constraint firstItem="Phl-JM-7vZ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="9FT-n4-jFE"/>
                 <constraint firstItem="rVh-g5-XuI" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="D8L-5z-ezl"/>
-                <constraint firstItem="rVh-g5-XuI" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="l8S-Tm-SUf"/>
+                <constraint firstItem="czT-nz-l6l" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="QMM-tE-i93"/>
+                <constraint firstItem="bL3-7m-SfT" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Vsb-KN-DKI"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="rFk-io-9ZK" secondAttribute="trailing" constant="16" id="YuX-Au-wuL"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="czT-nz-l6l" secondAttribute="trailing" constant="16" id="aH4-dq-CPB"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Phl-JM-7vZ" secondAttribute="trailing" constant="16" id="gID-z4-iMj"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="bL3-7m-SfT" secondAttribute="trailing" constant="16" id="gbr-Gt-5af"/>
+                <constraint firstItem="rVh-g5-XuI" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="l8S-Tm-SUf"/>
+                <constraint firstItem="rFk-io-9ZK" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="mas-ub-ZQF"/>
                 <constraint firstAttribute="bottom" secondItem="rVh-g5-XuI" secondAttribute="bottom" id="pym-Dg-M0u"/>
             </constraints>
             <point key="canvasLocation" x="-397" y="132"/>
@@ -213,7 +213,7 @@
             <color red="0.090000003576278687" green="0.090000003576278687" blue="0.11800000071525574" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Blue (Dark)">
-            <color red="0.53700000047683716" green="0.61599999666213989" blue="0.67500001192092896" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.53333333333333333" green="0.61568627450980395" blue="0.67450980392156867" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Orange (Main)">
             <color red="1" green="0.47499999403953552" blue="0.18000000715255737" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

@@ -39,10 +39,21 @@ final class MainViewController: BaseViewController<MainViewModel> {
 
     private var dataSource: RxTableViewSectionedAnimatedDataSource<QuickPhraseSection>!
 
+    /// Before iOS 26, and with larger text, the system draws the title in white, which is unreadable on the soft tint.
+    private var canUseSoftTint: Bool {
+        System.supportsLiquidGlass && traitCollection.preferredContentSizeCategory <= .extraLarge
+    }
+
+    private var hasVerticalBar: Bool {
+        guard #available(iOS 27.1, *) else { return false }
+
+        return traitCollection.verticalBarEdge != .unspecified
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = NSLocalizedString("MyVoice", comment: "MyVoice")
+        setupTitle()
         view.backgroundColor = .background
 
         quickAccessTableView.delegate = self
@@ -50,6 +61,10 @@ final class MainViewController: BaseViewController<MainViewModel> {
         quickAccessTableView.isScrollEnabled = false
         
         addNavigationBarButtons()
+        if #available(iOS 26.0, *) {
+            setupTransparentNavigationBar()
+            setupBackgroundGradient()
+        }
         setupSpeakButton()
         setupDisplayButton()
         setupSaveButton()
@@ -122,7 +137,6 @@ final class MainViewController: BaseViewController<MainViewModel> {
             .disposed(by: disposeBag)
     }
 
-    // FIXME: Fix memory leak, cells are not deinitialised
     func getDataSourceForQuickPhrase() -> RxTableViewSectionedAnimatedDataSource<QuickPhraseSection> {
         RxTableViewSectionedAnimatedDataSource<QuickPhraseSection> (
             configureCell: { [weak self] (dataSource, tableView, indexPath, item) in
@@ -144,9 +158,9 @@ final class MainViewController: BaseViewController<MainViewModel> {
                         .disposed(by: cell.disposeBag)
 
                     cell.tapHandlerButton.rx.tap
-                        .subscribe { [weak self] _ in
+                        .subscribe { [weak self, weak cell] _ in
                             let isSpeaking = try? self?.viewModel.isSpeaking.value()
-                            guard let text = cell.phraseLabel?.text, text.isEmpty == false, isSpeaking == false else { return }
+                            guard let cell, let text = cell.phraseLabel?.text, text.isEmpty == false, isSpeaking == false else { return }
                             
                             self?.viewModel.startSpeaking(text)
                             cell.setupIcon(isSpeaking: true)
@@ -172,7 +186,55 @@ final class MainViewController: BaseViewController<MainViewModel> {
     }
     
     // MARK: Setting up
-    
+
+    private func setupTitle() {
+        updateTitle()
+
+        if #available(iOS 27.1, *) {
+            registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) { (self: Self, _: UITraitCollection) in
+                self.updateTitle()
+            }
+        }
+    }
+
+    /// With a vertical bar (iPhone Duo) the buttons sit beside the content, so the title would be alone at the top.
+    private func updateTitle() {
+        navigationItem.title = hasVerticalBar ? nil : NSLocalizedString("MyVoice", comment: "MyVoice")
+    }
+
+    @available(iOS 26.0, *)
+    private func setupTransparentNavigationBar() {
+        let appearance = navigationController?.navigationBar.standardAppearance.copy() ?? UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+
+        navigationItem.standardAppearance = appearance
+        navigationItem.compactAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
+        navigationItem.compactScrollEdgeAppearance = appearance
+    }
+
+    @available(iOS 26.0, *)
+    private func setupBackgroundGradient() {
+        let backgroundView = UIHostingConfiguration { MainBackgroundView() }
+            .margins(.all, 0.0)
+            .makeContentView()
+        view.insertSubview(backgroundView, belowSubview: scrollView)
+
+        // UIKit looks for the content scroll view in the first subview, which is now the gradient.
+        setContentScrollView(scrollView)
+
+        let gradientOffset = view.safeAreaLayoutGuide.topAnchor.anchorWithOffset(to: backgroundView.bottomAnchor)
+        let actionButtonsOffset = scrollView.contentLayoutGuide.topAnchor.anchorWithOffset(to: speakContainer.centerYAnchor)
+
+        backgroundView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            backgroundView.topAnchor.constraint(equalTo: view.topAnchor),
+            backgroundView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            backgroundView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            gradientOffset.constraint(equalTo: actionButtonsOffset)
+        ])
+    }
+
     private func setupPlaceholderLabel() {
         placeholderTextView.text = NSLocalizedString("What do you want to say?", comment: "What do you want to say?")
         placeholderTextView.textContainerInset = .init(top: 13.0, left: 14.0, bottom: 14.0, right: 13.0)
@@ -379,7 +441,10 @@ final class MainViewController: BaseViewController<MainViewModel> {
     private func didTapEdit(for phrase: String) {
         placeholderTextView.isHidden = true
         mainTextView.text = phrase
-        scrollView.setContentOffset(.zero, animated: true)
+        scrollView.setContentOffset(
+            CGPoint(x: .zero, y: -scrollView.adjustedContentInset.top),
+            animated: true
+        )
         mainTextView.becomeFirstResponder()
     }
 
@@ -420,6 +485,7 @@ final class MainViewController: BaseViewController<MainViewModel> {
         
         viewModel.impactUserWithFeedback()
         viewModel.addQuickPhraseItem(phrase: phrase)
+        speakButtonViewState.confirmPhraseSaved()
     }
     
     @IBAction
@@ -433,7 +499,7 @@ extension MainViewController: UITableViewDelegate {
     ) -> UISwipeActionsConfiguration? {
         let delete = UIContextualAction(
             style: .destructive,
-            title: NSLocalizedString("Remove", comment: "Remove")
+            title: NSLocalizedString("Delete", comment: "Delete")
         ) { [weak self] (_, _, completion) in
             self?.viewModel.removeQuickPhraseItem(at: indexPath.row)
             completion(true)
@@ -451,6 +517,25 @@ extension MainViewController: UITableViewDelegate {
         }
         edit.backgroundColor = .orangeMain
 
+        if canUseSoftTint {
+            applySoftTint(to: delete, symbolName: "trash.fill", tint: .redMain, background: .redLight)
+            applySoftTint(to: edit, symbolName: "pencil", tint: .orangeMain, background: .orangeLight)
+        }
+
         return UISwipeActionsConfiguration(actions: [delete, edit])
+    }
+
+    private func applySoftTint(
+        to action: UIContextualAction,
+        symbolName: String,
+        tint: UIColor?,
+        background: UIColor?
+    ) {
+        guard let tint, let background,
+              let symbol = UIImage(systemName: symbolName, withConfiguration: UIImage.SymbolConfiguration(weight: .semibold))
+        else { return }
+
+        action.image = symbol.withTintColor(tint, renderingMode: .alwaysOriginal)
+        action.backgroundColor = background
     }
 }

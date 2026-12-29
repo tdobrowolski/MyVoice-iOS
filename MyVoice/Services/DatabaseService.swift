@@ -14,11 +14,27 @@ class DatabaseService {
     init() { initializeStack() }
     
     func initializeStack() {
-        persistanceContainer.loadPersistentStores { description, error in
+        // Descriptions are empty when Core Data can't create its directory (e.g. the disk is full).
+        // Loading stores would then raise an Objective-C exception, which Swift can't catch.
+        if !persistanceContainer.persistentStoreDescriptions.isEmpty, loadStores() { return }
+        
+        // Keeps SQLite in memory. NSInMemoryStoreType would crash on NSBatchDeleteRequest.
+        let temporaryStore = NSPersistentStoreDescription(url: URL(fileURLWithPath: "/dev/null"))
+        persistanceContainer.persistentStoreDescriptions = [temporaryStore]
+        loadStores()
+    }
+    
+    @discardableResult
+    private func loadStores() -> Bool {
+        var isLoaded = true
+        persistanceContainer.loadPersistentStores { _, error in
             if let error {
-                return print(error.localizedDescription)
+                isLoaded = false
+                print(error.localizedDescription)
             }
         }
+        
+        return isLoaded
     }
     
     var context: NSManagedObjectContext { persistanceContainer.viewContext }

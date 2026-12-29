@@ -11,6 +11,7 @@
 		562CFA2C2AEFD30900D622EA /* PersonalVoiceAuthorizationStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562CFA2B2AEFD30900D622EA /* PersonalVoiceAuthorizationStatus.swift */; };
 		566666A42AFEF3F3009990EB /* InfoButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566666A32AFEF3F3009990EB /* InfoButtonStyle.swift */; };
 		56AE0CC12AF8297200D16467 /* PersonalVoiceBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AE0CC02AF8297200D16467 /* PersonalVoiceBottomSheetView.swift */; };
+		8B4DA305B3134C6DAD46B3BB /* MainBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAF12C5A8E644C6AC871783 /* MainBackgroundView.swift */; };
 		E10F52F52E72216600C376D3 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = E10F52F42E72216600C376D3 /* AppIcon.icon */; };
 		E10F52F82E7221D100C376D3 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E10F52F72E7221D100C376D3 /* Colors.xcassets */; };
 		E115574325B4C4290093851B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E115574225B4C4290093851B /* AppDelegate.swift */; };
@@ -101,6 +102,7 @@
 		566666A32AFEF3F3009990EB /* InfoButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoButtonStyle.swift; sourceTree = "<group>"; };
 		56AE0CC02AF8297200D16467 /* PersonalVoiceBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalVoiceBottomSheetView.swift; sourceTree = "<group>"; };
 		61378B4DF55B36302E38E8BA /* Pods_MyVoice.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MyVoice.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAAF12C5A8E644C6AC871783 /* MainBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainBackgroundView.swift; sourceTree = "<group>"; };
 		E10F52F42E72216600C376D3 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		E10F52F72E7221D100C376D3 /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
 		E115573F25B4C4290093851B /* MyVoice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyVoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -409,6 +411,7 @@
 		E141AD4225F58B6700C61408 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				CAAF12C5A8E644C6AC871783 /* MainBackgroundView.swift */,
 				E141AD4325F58B9000C61408 /* MainTextViewBackgroundView.swift */,
 				E1CBF9472E54B70F00791C68 /* ToolbarInputAccessoryView.swift */,
 				E134BBE82A3F527C00109013 /* HeaderView */,
@@ -792,6 +795,7 @@
 				E1A489532E6F267D008CD6A1 /* AppAudioForCallsError.swift in Sources */,
 				E1BF06C22E64DCFE009F653F /* Color+Extensions.swift in Sources */,
 				E141AD4425F58B9000C61408 /* MainTextViewBackgroundView.swift in Sources */,
+				8B4DA305B3134C6DAD46B3BB /* MainBackgroundView.swift in Sources */,
 				E1771A8025C21523003FE247 /* UITextView+Extensions.swift in Sources */,
 				E1BF06C02E64DC59009F653F /* ActionButtonType.swift in Sources */,
 				E1FFC29425B625F300E8F1C0 /* TextToSpeechService.swift in Sources */,

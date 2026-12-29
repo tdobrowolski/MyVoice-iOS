@@ -13,4 +13,21 @@ import SwiftUI
 class SpeakButtonViewState: ObservableObject {
     @Published var isSpeaking = false
     @Published var systemVolumeState: SystemVolumeState = .mediumVolume
+    @Published private(set) var isPhraseSaved = false
+
+    private var phraseSavedResetTask: Task<Void, Never>?
+
+    /// Shows the saved state for a second. Calling it again restarts that second.
+    func confirmPhraseSaved() {
+        isPhraseSaved = true
+
+        phraseSavedResetTask?.cancel()
+        phraseSavedResetTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+
+            guard Task.isCancelled == false else { return }
+
+            self?.isPhraseSaved = false
+        }
+    }
 }

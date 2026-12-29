@@ -402,6 +402,17 @@
         }
       }
     },
+    "Delete" : {
+      "comment" : "Delete",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń"
+          }
+        }
+      }
+    },
     "Denied" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -909,17 +920,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oceń aplikację"
-          }
-        }
-      }
-    },
-    "Remove" : {
-      "comment" : "Remove",
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usuń"
           }
         }
       }

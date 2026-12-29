@@ -48,14 +48,19 @@ enum ActionButtonType {
         }
     }
 
-    func getIconName(with volumeState: SystemVolumeState, isSpeaking: Bool, supportsVariable: Bool = false) -> String {
+    func getIconName(
+        with volumeState: SystemVolumeState,
+        isSpeaking: Bool,
+        isPhraseSaved: Bool,
+        supportsVariable: Bool = false
+    ) -> String {
         switch self {
         case .speak:
             isSpeaking ? "stop.fill" : (supportsVariable ? SystemVolumeState.highVolume.iconName : volumeState.iconName)
         case .display:
             "arrow.up.left.and.arrow.down.right"
         case .save:
-            "plus.bubble.fill"
+            isPhraseSaved ? "checkmark.bubble.fill" : "plus.bubble.fill"
         }
     }
 }
