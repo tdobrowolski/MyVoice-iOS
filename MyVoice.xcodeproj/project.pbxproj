@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		152D3142CB41130DC8307DDA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E533A8293196C7CD07D99AC0 /* Assets.xcassets */; };
 		1796F7F80B315870623BD6BC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E1C99C1D2E672B5700CACB0D /* Localizable.xcstrings */; };
 		17E5144081913C2D1820F9DC /* MyVoiceControls.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4BCF794FD631AEC029859BCC /* MyVoiceControls.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1823206C2B25ACFC708920E3 /* TypeAndSpeakIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 696FF80C06597587AE6CD0EE /* TypeAndSpeakIntent.swift */; };
@@ -221,6 +222,7 @@
 		E1F4CA6E2A326E1A00ADC747 /* SliderDataType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderDataType.swift; sourceTree = "<group>"; };
 		E1FFC29325B625F300E8F1C0 /* TextToSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextToSpeechService.swift; sourceTree = "<group>"; };
 		E1FFC29725B628A800E8F1C0 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		E533A8293196C7CD07D99AC0 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F45EA182293941D5E21B9AE1 /* MyVoiceShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MyVoiceShortcuts.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -660,6 +662,7 @@
 				444C1C6E3FCDE8D61075D3A4 /* MyVoiceControlsBundle.swift */,
 				D858449A4BA6F896A0091A11 /* TypeAndSpeakControl.swift */,
 				BE6AD4978AED3BDCE693A74C /* Info.plist */,
+				E533A8293196C7CD07D99AC0 /* Assets.xcassets */,
 			);
 			path = MyVoiceControls;
 			sourceTree = "<group>";
@@ -769,6 +772,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1796F7F80B315870623BD6BC /* Localizable.xcstrings in Resources */,
+				152D3142CB41130DC8307DDA /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

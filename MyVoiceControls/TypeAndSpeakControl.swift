@@ -13,7 +13,7 @@ struct TypeAndSpeakControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.infinity.MyVoiceApp.Controls.TypeAndSpeak") {
             ControlWidgetButton(action: TypeAndSpeakIntent()) {
-                Label("Type & Speak", systemImage: "text.bubble.fill")
+                Label("Type & Speak", image: "myvoice.head.speaking")
             }
         }
         .displayName("Type & Speak")

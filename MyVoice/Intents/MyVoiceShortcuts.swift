@@ -17,7 +17,7 @@ struct MyVoiceShortcuts: AppShortcutsProvider {
                 "Type and speak with \(.applicationName)"
             ],
             shortTitle: "Type & Speak",
-            systemImageName: "text.bubble.fill"
+            systemImageName: "person.wave.2.fill"
         )
     }
 }
