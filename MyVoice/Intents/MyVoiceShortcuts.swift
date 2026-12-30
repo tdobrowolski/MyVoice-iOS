@@ -7,7 +7,7 @@
 
 import AppIntents
 
-@available(iOS 18.0, *)
+@available(iOS 16.0, *)
 struct MyVoiceShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(

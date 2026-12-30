@@ -348,19 +348,30 @@ final class MainViewController: BaseViewController<MainViewModel> {
     private func listenForTypeAndSpeakRequest() {
         NotificationCenter.default.addObserver(
             self,
-            selector: #selector(typeAndSpeakRequested),
+            selector: #selector(handleTypeAndSpeakRequest),
             name: .typeAndSpeakRequested,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleTypeAndSpeakRequest),
+            name: UIApplication.didBecomeActiveNotification,
             object: nil
         )
     }
 
-    /// Any presented screen has to be dismissed first, otherwise the text view would be focused behind it.
+    /// A presented screen can be closed only when the app is active, otherwise the keyboard may open sideways.
     @objc
-    private func typeAndSpeakRequested() {
+    private func handleTypeAndSpeakRequest() {
+        guard TypeAndSpeakRequest.isPending else { return }
+
         if presentedViewController == nil {
+            TypeAndSpeakRequest.isPending = false
             focusMainTextView()
-        } else {
-            dismiss(animated: false) { [weak self] in self?.focusMainTextView() }
+        } else if UIApplication.shared.applicationState == .active {
+            TypeAndSpeakRequest.isPending = false
+            OrientationManager.shared.type = System.defaultOrientation
+            dismiss(animated: true) { [weak self] in self?.focusMainTextView() }
         }
     }
     

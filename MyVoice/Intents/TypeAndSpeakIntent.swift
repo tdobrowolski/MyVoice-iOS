@@ -7,8 +7,7 @@
 
 import AppIntents
 
-/// Opens the app with the keyboard ready. Nothing is stored, so a normal launch is never affected.
-@available(iOS 18.0, *)
+@available(iOS 16.0, *)
 struct TypeAndSpeakIntent: AppIntent {
     static let title: LocalizedStringResource = "Type & Speak"
     static let description = IntentDescription("Opens MyVoice with the keyboard ready.")
@@ -16,10 +15,15 @@ struct TypeAndSpeakIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        TypeAndSpeakRequest.isPending = true
         NotificationCenter.default.post(name: .typeAndSpeakRequested, object: nil)
 
         return .result()
     }
+}
+
+enum TypeAndSpeakRequest {
+    static var isPending = false
 }
 
 extension Notification.Name {
